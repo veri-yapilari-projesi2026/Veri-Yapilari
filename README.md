@@ -24,7 +24,9 @@ Bir proje grubununun görevlerini sorumlu, öncelik ve teslim tarihiyle takip ed
 
 1) Dil: Java
 2) Arayüz: JavaFX
-3) Sürüm Kontrolü: GitHub
+3) Kimlik Doğrulama: Firebase Authentication
+4) Veri Depolama: Projeye özel uzantılı metin dosyası (`gorev_takip.ogt`)
+5) Sürüm Kontrolü: GitHub
 
 ----------------------------------------------------
 
@@ -40,14 +42,40 @@ Hash Table (Arama/Sorgulama): Görev numarası veya sorumlusuna göre O(1) maliy
 
 ----------------------------------------------------
 
-- Proje Temel Klasör Yapısı -
+## Kimlik Doğrulama (Firebase Authentication) ve Veri Kaydetme (`.ogt`)
 
-ogrenci-gorev-takip-sistemi/
-├── docs/
-│   └── class-diagram.png (veya taslak şema)
+- **Kayıt Ol ve E-posta Doğrulama:** Yeni üye kaydında girilen e-posta adresine Firebase üzerinden doğrulama bağlantısı gönderilir. E-posta adresini doğrulamayan (sahte/spam) hesaplarla giriş yapılamaz.
+- **Şifremi Unuttum:** E-posta adresini giren kullanıcıya Firebase üzerinden şifre sıfırlama bağlantısı gönderilir; yeni şifre belirlendikten sonra doğrudan yeni şifre ile giriş yapılabilir.
+- **Veri Kalıcılığı (`.ogt`):** Projede hazır veritabanı kullanılmamıştır. Tüm projeler, grup üyeleri, görevler ve geri alma kayıtları `gorev_takip.ogt` metin dosyasında saklanır.
+
+----------------------------------------------------
+
+## Proje Temel Klasör Yapısı
+
+```text
+Veri-Yapilari/
+├── docs/                # Proje UML şeması ve tasarım belgeleri
 ├── src/
-│   ├── model/           # Task, Member, Project sınıfları
-│   ├── datastructures/  # Her üyenin yazdığı veri yapıları
-│   └── Main.java        # Test / çalıştırma dosyası
+│   ├── auth/            # FirebaseAuthServisi (Firebase Auth REST API)
+│   ├── model/           # Gorev, Proje, Grup, GrupUyesi, Kullanici, durum enumları
+│   ├── datastructures/  # GorevLinkedList, GorevHashTablosu, TaskPriorityQueue, UndoStack
+│   ├── storage/         # VeriDeposu (.ogt dosya okuma/yazma)
+│   ├── ui/              # GorevTakipFX, PencereYardimcisi, SimgeYardimcisi, style.css
+│   └── Main.java        # Çalıştırma dosyası
+├── gorev_takip.ogt      # Projeye özel uzantılı kalıcı veri dosyası
+├── calistir_javafx.bat
 ├── README.md
 └── .gitignore
+```
+
+----------------------------------------------------
+
+## Çalıştırma
+
+Windows üzerinde tek tıkla çalıştırmak için `calistir_javafx.bat` dosyası çalıştırılabilir veya terminalden:
+
+```bash
+javac --release 21 --module-path "<JAVAFX_SDK_YOLU>\lib" --add-modules javafx.controls -encoding UTF-8 -d out src/auth/*.java src/model/*.java src/datastructures/*.java src/storage/*.java src/ui/*.java src/Main.java
+copy src\ui\style.css out\ui\style.css
+java --module-path "<JAVAFX_SDK_YOLU>\lib" --add-modules javafx.controls -cp out Main
+```
