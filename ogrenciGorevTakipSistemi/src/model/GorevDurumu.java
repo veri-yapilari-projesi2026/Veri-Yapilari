@@ -1,8 +1,22 @@
-package ogrenciGorevTakipSistemi.src.model;
+package model;
 
 public enum GorevDurumu {
-   BASLAMADI,
-   YAPILIYOR,
-   BITTI 
-   // ENUM sabitleri statiktir. Yani nesneye değil türün kendisine aittir ve sınıf yüklendiği an hazırdır.
+    YAPILACAK("Yapılacak"),
+    DEVAM_EDIYOR("Devam Ediyor"),
+    TAMAMLANDI("Tamamlandı");
+
+    private final String etiket;
+
+    GorevDurumu(String etiket) {
+        this.etiket = etiket;
+    }
+
+    public String getEtiket() {
+        return etiket;
+    }
+
+    @Override
+    public String toString() {
+        return etiket;
+    }
 }
