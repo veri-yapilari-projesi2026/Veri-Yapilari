@@ -1,132 +1,165 @@
 package datastructures;
 
 import model.Gorev;
-import java.time.LocalDate;
 
 public class TaskPriorityQueue {
+
+    public enum SiralamaKriteri {
+        ONCELIK,
+        TESLIM_TARIHI
+    }
+
     private Gorev[] heap;
-    private int boyut;
-    private final boolean onceligeGore;
+    private int size;
+    private int capacity;
+    private final SiralamaKriteri kriter;
 
-    public TaskPriorityQueue(int kapasite, boolean onceligeGore) {
-        this.heap = new Gorev[Math.max(16, kapasite)];
-        this.boyut = 0;
-        this.onceligeGore = onceligeGore;
+    public TaskPriorityQueue(int capacity, SiralamaKriteri kriter) {
+        this.capacity = capacity;
+        this.heap = new Gorev[capacity];
+        this.size = 0;
+        this.kriter = kriter;
     }
 
-    public void ekle(Gorev gorev) {
-        if (gorev == null) {
-            return;
-        }
-        if (boyut == heap.length) {
-            Gorev[] yeni = new Gorev[heap.length * 2];
-            System.arraycopy(heap, 0, yeni, 0, boyut);
-            heap = yeni;
-        }
-        heap[boyut] = gorev;
-        yukariTasi(boyut);
-        boyut++;
+    public TaskPriorityQueue() {
+        this(50, SiralamaKriteri.ONCELIK);
     }
 
-    public Gorev cikar() {
-        if (boyut == 0) {
+    private int parent(int index) { return (index - 1) / 2; }
+    private int leftChild(int index) { return (index * 2) + 1; }
+    private int rightChild(int index) { return (index * 2) + 2; }
+
+    private void swap(int i, int j) {
+        Gorev temp = heap[i];
+        heap[i] = heap[j];
+        heap[j] = temp;
+    }
+
+    private void kapasiteArtir() {
+        int yeniKapasite = capacity * 2;
+        Gorev[] yeniDizi = new Gorev[yeniKapasite];
+        for (int i = 0; i < size; i++) {
+            yeniDizi[i] = heap[i];
+        }
+        heap = yeniDizi;
+        capacity = yeniKapasite;
+    }
+
+    private boolean oncelikliMi(Gorev a, Gorev b) {
+        if (kriter == SiralamaKriteri.TESLIM_TARIHI) {
+            if (a.getTeslimTarihi() != null && b.getTeslimTarihi() != null) {
+                if (!a.getTeslimTarihi().equals(b.getTeslimTarihi())) {
+                    return a.getTeslimTarihi().isBefore(b.getTeslimTarihi());
+                }
+            }
+            if (a.getOncelik() != b.getOncelik()) {
+                return a.getOncelik() < b.getOncelik();
+            }
+            return a.getGorevNo() < b.getGorevNo();
+        } else {
+            if (a.getOncelik() != b.getOncelik()) {
+                return a.getOncelik() < b.getOncelik();
+            }
+            if (a.getTeslimTarihi() != null && b.getTeslimTarihi() != null) {
+                if (!a.getTeslimTarihi().equals(b.getTeslimTarihi())) {
+                    return a.getTeslimTarihi().isBefore(b.getTeslimTarihi());
+                }
+            }
+            return a.getGorevNo() < b.getGorevNo();
+        }
+    }
+
+    public void insert(Gorev gorev) {
+        if (size >= capacity) {
+            kapasiteArtir();
+        }
+
+        heap[size] = gorev;
+        int current = size;
+        size++;
+
+        while (current > 0 && oncelikliMi(heap[current], heap[parent(current)])) {
+            swap(current, parent(current));
+            current = parent(current);
+        }
+    }
+
+    public Gorev peek() {
+        return isEmpty() ? null : heap[0];
+    }
+
+    public Gorev extractMin() {
+        if (isEmpty()) {
             return null;
         }
-        Gorev kok = heap[0];
-        boyut--;
-        heap[0] = heap[boyut];
-        heap[boyut] = null;
-        if (boyut > 0) {
-            asagiTasi(0);
+
+        Gorev minTask = heap[0];
+        heap[0] = heap[size - 1];
+        heap[size - 1] = null;
+        size--;
+
+        if (size > 0) {
+            bubbleDown(0);
         }
-        return kok;
+        return minTask;
     }
 
-    public boolean bosMu() {
-        return boyut == 0;
+    public boolean removeByGorevNo(int gorevNo) {
+        int index = -1;
+        for (int i = 0; i < size; i++) {
+            if (heap[i].getGorevNo() == gorevNo) {
+                index = i;
+                break;
+            }
+        }
+        if (index == -1) return false;
+
+        heap[index] = heap[size - 1];
+        heap[size - 1] = null;
+        size--;
+
+        if (index < size) {
+            int current = index;
+            while (current > 0 && oncelikliMi(heap[current], heap[parent(current)])) {
+                swap(current, parent(current));
+                current = parent(current);
+            }
+            bubbleDown(current);
+        }
+        return true;
     }
 
-    public Gorev[] siraliCikar() {
-        Gorev[] sonuc = new Gorev[boyut];
-        int i = 0;
-        while (!bosMu()) {
-            sonuc[i++] = cikar();
+    // Verilen görev dizisini seçilen kritere göre Min-Heap kullanarak sıralar
+    public static Gorev[] sirala(Gorev[] kaynak, SiralamaKriteri kriter) {
+        TaskPriorityQueue pq = new TaskPriorityQueue(kaynak.length > 10 ? kaynak.length : 10, kriter);
+        for (int i = 0; i < kaynak.length; i++) {
+            pq.insert(kaynak[i]);
+        }
+        Gorev[] sonuc = new Gorev[kaynak.length];
+        int indeks = 0;
+        while (!pq.isEmpty()) {
+            sonuc[indeks++] = pq.extractMin();
         }
         return sonuc;
     }
 
-    private void yukariTasi(int indeks) {
-        while (indeks > 0) {
-            int ebeveyn = (indeks - 1) / 2;
-            if (karsilastir(heap[indeks], heap[ebeveyn]) < 0) {
-                takas(indeks, ebeveyn);
-                indeks = ebeveyn;
-            } else {
-                break;
-            }
+    private void bubbleDown(int index) {
+        int smallest = index;
+        int left = leftChild(index);
+        int right = rightChild(index);
+
+        if (left < size && oncelikliMi(heap[left], heap[smallest])) {
+            smallest = left;
+        }
+        if (right < size && oncelikliMi(heap[right], heap[smallest])) {
+            smallest = right;
+        }
+        if (smallest != index) {
+            swap(index, smallest);
+            bubbleDown(smallest);
         }
     }
 
-    private void asagiTasi(int indeks) {
-        while (true) {
-            int sol = 2 * indeks + 1;
-            int sag = 2 * indeks + 2;
-            int enKucuk = indeks;
-
-            if (sol < boyut && karsilastir(heap[sol], heap[enKucuk]) < 0) {
-                enKucuk = sol;
-            }
-            if (sag < boyut && karsilastir(heap[sag], heap[enKucuk]) < 0) {
-                enKucuk = sag;
-            }
-            if (enKucuk != indeks) {
-                takas(indeks, enKucuk);
-                indeks = enKucuk;
-            } else {
-                break;
-            }
-        }
-    }
-
-    private void takas(int i, int j) {
-        Gorev gecici = heap[i];
-        heap[i] = heap[j];
-        heap[j] = gecici;
-    }
-
-    private int karsilastir(Gorev a, Gorev b) {
-        if (onceligeGore) {
-            int fark = Integer.compare(a.getOncelik(), b.getOncelik());
-            if (fark != 0) {
-                return fark;
-            }
-            fark = tarihKarsilastir(a.getTeslimTarihi(), b.getTeslimTarihi());
-            if (fark != 0) {
-                return fark;
-            }
-        } else {
-            int fark = tarihKarsilastir(a.getTeslimTarihi(), b.getTeslimTarihi());
-            if (fark != 0) {
-                return fark;
-            }
-            fark = Integer.compare(a.getOncelik(), b.getOncelik());
-            if (fark != 0) {
-                return fark;
-            }
-        }
-        return Integer.compare(a.getGorevNo(), b.getGorevNo());
-    }
-
-    private int tarihKarsilastir(LocalDate t1, LocalDate t2) {
-        if (t1 == null && t2 == null) {
-            return 0;
-        }
-        if (t1 == null) {
-            return 1;
-        }
-        if (t2 == null) {
-            return -1;
-        }
-        return t1.compareTo(t2);
-    }
+    public boolean isEmpty() { return size == 0; }
+    public int getSize() { return size; }
 }
