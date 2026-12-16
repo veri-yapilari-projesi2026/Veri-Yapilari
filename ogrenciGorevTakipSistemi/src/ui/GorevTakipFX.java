@@ -113,7 +113,8 @@ public class GorevTakipFX extends Application {
         if (cssUrl != null) {
             cssYolu = cssUrl.toExternalForm();
         } else {
-            File f = new File("src/ui/style.css");
+            File f = new File("ogrenciGorevTakipSistemi/src/ui/style.css");
+            if (!f.exists()) f = new File("src/ui/style.css");
             if (f.exists()) cssYolu = f.toURI().toString();
         }
 

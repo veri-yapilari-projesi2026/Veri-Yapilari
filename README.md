@@ -54,15 +54,16 @@ Hash Table (Arama/Sorgulama): Görev numarası veya sorumlusuna göre O(1) maliy
 
 ```text
 Veri-Yapilari/
-├── docs/                # Proje UML şeması ve tasarım belgeleri
-├── src/
-│   ├── auth/            # FirebaseAuthServisi (Firebase Auth REST API)
-│   ├── model/           # Gorev, Proje, Grup, GrupUyesi, Kullanici, durum enumları
-│   ├── datastructures/  # GorevLinkedList, GorevHashTablosu, TaskPriorityQueue, UndoStack
-│   ├── storage/         # VeriDeposu (.ogt dosya okuma/yazma)
-│   ├── ui/              # GorevTakipFX, PencereYardimcisi, SimgeYardimcisi, style.css
-│   └── Main.java        # Çalıştırma dosyası
-├── gorev_takip.ogt      # Projeye özel uzantılı kalıcı veri dosyası
+├── ogrenciGorevTakipSistemi/
+│   ├── docs/                # Proje UML şeması ve tasarım belgeleri
+│   └── src/
+│       ├── auth/            # FirebaseAuthServisi (Firebase Auth REST API)
+│       ├── model/           # Gorev, Proje, Grup, GrupUyesi, Kullanici, durum enumları
+│       ├── datastructures/  # GorevLinkedList, GorevHashTablosu, TaskPriorityQueue, UndoStack
+│       ├── storage/         # VeriDeposu (.ogt dosya okuma/yazma)
+│       ├── ui/              # GorevTakipFX, PencereYardimcisi, SimgeYardimcisi, style.css
+│       └── Main.java        # Çalıştırma dosyası
+├── gorev_takip.ogt          # Projeye özel uzantılı kalıcı veri dosyası
 ├── calistir_javafx.bat
 ├── README.md
 └── .gitignore
@@ -75,7 +76,7 @@ Veri-Yapilari/
 Windows üzerinde tek tıkla çalıştırmak için `calistir_javafx.bat` dosyası çalıştırılabilir veya terminalden:
 
 ```bash
-javac --release 21 --module-path "<JAVAFX_SDK_YOLU>\lib" --add-modules javafx.controls -encoding UTF-8 -d out src/auth/*.java src/model/*.java src/datastructures/*.java src/storage/*.java src/ui/*.java src/Main.java
-copy src\ui\style.css out\ui\style.css
+javac --release 21 --module-path "<JAVAFX_SDK_YOLU>\lib" --add-modules javafx.controls -encoding UTF-8 -d out ogrenciGorevTakipSistemi/src/auth/*.java ogrenciGorevTakipSistemi/src/model/*.java ogrenciGorevTakipSistemi/src/datastructures/*.java ogrenciGorevTakipSistemi/src/storage/*.java ogrenciGorevTakipSistemi/src/ui/*.java ogrenciGorevTakipSistemi/src/Main.java
+copy ogrenciGorevTakipSistemi\src\ui\style.css out\ui\style.css
 java --module-path "<JAVAFX_SDK_YOLU>\lib" --add-modules javafx.controls -cp out Main
 ```
