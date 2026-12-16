@@ -4,8 +4,11 @@
   ],
   "java.project.outputPath": "out",
   "java.project.referencedLibraries": [
-    "C:/Users/Ceren/javafx-sdk/javafx-sdk-21.0.5/lib/**/*.jar",
-    "C:/javafx/javafx-sdk-21.0.5/lib/**/*.jar"
+    "${env:PATH_TO_FX}/**/*.jar",
+    "${env:USERPROFILE}/javafx-sdk/javafx-sdk-21.0.5/lib/**/*.jar",
+    "${env:USERPROFILE}/javafx-sdk-21.0.5/lib/**/*.jar",
+    "C:/javafx/javafx-sdk-21.0.5/lib/**/*.jar",
+    "C:/javafx-sdk-21.0.5/lib/**/*.jar"
   ],
   "code-runner.executorMap": {
     "java": "cd \"$workspaceRoot\" ; .\\calistir_javafx.bat"
