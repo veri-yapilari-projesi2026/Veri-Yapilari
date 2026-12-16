@@ -4,7 +4,8 @@
   ],
   "java.project.outputPath": "out",
   "java.project.referencedLibraries": [
-    "C:/Users/Ceren/javafx-sdk/javafx-sdk-21.0.5/lib/**/*.jar"
+    "C:/Users/Ceren/javafx-sdk/javafx-sdk-21.0.5/lib/**/*.jar",
+    "C:/javafx/javafx-sdk-21.0.5/lib/**/*.jar"
   ],
   "code-runner.executorMap": {
     "java": "cd \"$workspaceRoot\" ; .\\calistir_javafx.bat"

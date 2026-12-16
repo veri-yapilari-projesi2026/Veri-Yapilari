@@ -7,6 +7,7 @@ if defined PATH_TO_FX if exist "%PATH_TO_FX%\javafx.controls.jar" set "FX_LIB=%P
 if not defined FX_LIB if exist "%USERPROFILE%\javafx-sdk\javafx-sdk-21.0.5\lib\javafx.controls.jar" set "FX_LIB=%USERPROFILE%\javafx-sdk\javafx-sdk-21.0.5\lib"
 if not defined FX_LIB if exist "%USERPROFILE%\javafx-sdk-21.0.5\lib\javafx.controls.jar" set "FX_LIB=%USERPROFILE%\javafx-sdk-21.0.5\lib"
 if not defined FX_LIB if exist "%USERPROFILE%\javafx-sdk\lib\javafx.controls.jar" set "FX_LIB=%USERPROFILE%\javafx-sdk\lib"
+if not defined FX_LIB if exist "C:\javafx\javafx-sdk-21.0.5\lib\javafx.controls.jar" set "FX_LIB=C:\javafx\javafx-sdk-21.0.5\lib"
 if not defined FX_LIB if exist "C:\javafx-sdk-21.0.5\lib\javafx.controls.jar" set "FX_LIB=C:\javafx-sdk-21.0.5\lib"
 if not defined FX_LIB if exist "C:\javafx-sdk\lib\javafx.controls.jar" set "FX_LIB=C:\javafx-sdk\lib"
 if not defined FX_LIB if exist "C:\Program Files\Java\javafx-sdk-21.0.5\lib\javafx.controls.jar" set "FX_LIB=C:\Program Files\Java\javafx-sdk-21.0.5\lib"
