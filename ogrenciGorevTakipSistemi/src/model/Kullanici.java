@@ -5,7 +5,8 @@ public class Kullanici {
     private String eposta;
     private String sifre;
     private String rol;
-    private String idToken;
+    private String idToken; // Normal ID'den farklı olarak giriş yapan kullanıcının
+    // kimlik doğrulaması yaptığını ifade eder.
 
     public Kullanici(String adSoyad, String eposta, String sifre, String rol) {
         this.adSoyad = (adSoyad != null) ? adSoyad.trim() : "";

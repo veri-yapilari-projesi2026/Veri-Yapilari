@@ -36,7 +36,7 @@ public class Gorev {
     }
 
     public boolean gecikmisMi() {
-        return gorevDurumu != GorevDurumu.TAMAMLANDI
+        return gorevDurumu != GorevDurumu.TAMAMLANDI // üç şartta sağlanırsa görev gecikmiş kabul ediliyor.
                 && teslimTarihi != null
                 && teslimTarihi.isBefore(LocalDate.now());
     }
@@ -57,26 +57,43 @@ public class Gorev {
         }
     }
 
-    public String getFormatliKod() {
+    public String getFormatliKod() { // Okumayı kolaylaştırmak için yardımcı metot. "Görev - ..."
         return "G-" + (100 + gorevNo);
     }
 
     public int getGorevNo() { return gorevNo; }
+
     public Proje getProje() { return proje; }
+
     public void setProje(Proje proje) { this.proje = proje; }
+
     public String getGorevAdi() { return gorevAdi; }
+
     public void setGorevAdi(String gorevAdi) { this.gorevAdi = gorevAdi; }
+
     public String getAciklama() { return aciklama; }
+
     public void setAciklama(String aciklama) { this.aciklama = aciklama != null ? aciklama : ""; }
+
     public GrupUyesi getSorumlu() { return sorumlu; }
+
     public void setSorumlu(GrupUyesi sorumlu) { this.sorumlu = sorumlu; }
+
     public String getGrupAdi() { return grupAdi; }
+
     public void setGrupAdi(String grupAdi) { this.grupAdi = (grupAdi != null) ? grupAdi.trim() : ""; }
+
     public int getOncelik() { return oncelik; }
+
     public void setOncelik(int oncelik) { this.oncelik = Math.max(1, Math.min(4, oncelik)); }
+
     public LocalDate getTeslimTarihi() { return teslimTarihi; }
+
     public void setTeslimTarihi(LocalDate teslimTarihi) { this.teslimTarihi = teslimTarihi; }
+
     public GorevDurumu getGorevDurumu() { return gorevDurumu; }
+
     public boolean isSecili() { return secili; }
+
     public void setSecili(boolean secili) { this.secili = secili; }
 }
